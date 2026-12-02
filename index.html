@@ -1,1 +1,127 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>YplexClient – Minecraft, Reimagined.</title>
+<meta name="description" content="YplexClient is a Minecraft client with 17 customizable HUD elements, performance monitoring, keystrokes, CPS counter and more.">
+<meta name="theme-color" content="#f28b22">
+<meta property="og:title" content="YplexClient – Minecraft, Reimagined.">
+<meta property="og:description" content="A Minecraft client with customizable HUD elements and performance tools.">
+<meta property="og:type" content="website">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<style>
+:root{--o:#f28b22;--o2:#ffb35c;--bg:#0c0a09;--bg2:#161210;--line:#2a221c;--tx:#f3ede6;--mu:#a89c90}
+*{box-sizing:border-box}html{scroll-behavior:smooth;scroll-padding-top:72px}
+body{margin:0;background:var(--bg);color:var(--tx);font:16px/1.65 "Segoe UI",system-ui,sans-serif}
+a{color:inherit}
+:focus-visible{outline:3px solid var(--o2);outline-offset:3px}
+.skip{position:absolute;left:-999px;background:var(--o);color:#000;padding:8px 14px;z-index:99}.skip:focus{left:8px;top:8px}
+.wrap{max-width:1080px;margin:0 auto;padding:0 20px}
+header{position:fixed;inset:0 0 auto;z-index:50;background:rgba(12,10,9,.88);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+nav{display:flex;align-items:center;justify-content:space-between;height:64px}
+.logo{display:flex;align-items:center;gap:10px;font-weight:800;font-size:20px;text-decoration:none;letter-spacing:.3px}
+.logo img{width:32px;height:32px}.logo span{color:var(--o)}
+nav ul{display:flex;gap:26px;list-style:none;margin:0;padding:0}
+nav ul a{text-decoration:none;color:var(--mu);font-weight:600;transition:color .2s}nav ul a:hover{color:var(--o)}
+.menu{display:none;background:none;border:1px solid var(--line);color:var(--tx);border-radius:8px;padding:8px 12px;font-size:15px;cursor:pointer}
+.btn{display:inline-block;background:var(--o);color:#150c02;font-weight:800;padding:14px 30px;border-radius:6px;text-decoration:none;border:0;font-size:17px;cursor:pointer;transition:transform .15s,background .2s,box-shadow .2s}
+.btn:hover{background:var(--o2);transform:translateY(-2px);box-shadow:0 8px 28px rgba(242,139,34,.35)}
+.btn.ghost{background:transparent;color:var(--tx);border:2px solid var(--line)}.btn.ghost:hover{border-color:var(--o);box-shadow:none}
+.btn[aria-disabled=true]{background:var(--bg2);color:var(--mu);border:2px dashed var(--line);cursor:not-allowed;transform:none;box-shadow:none}
+.hero{min-height:100vh;display:flex;align-items:center;position:relative;overflow:hidden;
+background:
+linear-gradient(180deg,rgba(12,10,9,.2) 0%,rgba(12,10,9,.55) 55%,var(--bg) 100%),
+radial-gradient(900px 500px at 75% 20%,rgba(242,139,34,.28),transparent 70%),
+linear-gradient(180deg,#2b1a0d 0%,#140d08 50%,#0c0a09 100%)}
+.blocks{position:absolute;inset:auto 0 0;height:42%;display:flex;align-items:flex-end;opacity:.9}
+.blocks i{flex:1;background:linear-gradient(#3a2a1b,#1c130c);border-top:6px solid #5a8a2e;box-shadow:inset 0 0 0 2px rgba(0,0,0,.35);animation:rise 1s both}
+@keyframes rise{from{transform:translateY(60px);opacity:0}}
+.hero .wrap{position:relative;z-index:2;padding-top:90px}
+.hero h1{font-size:clamp(44px,8vw,96px);line-height:1.02;margin:0 0 20px;font-weight:900;letter-spacing:-1.5px;max-width:11ch}
+.hero p{font-size:clamp(17px,2.2vw,21px);color:#d6cbbf;max-width:56ch;margin:0 0 32px}
+.row{display:flex;gap:14px;flex-wrap:wrap}
+section.block{padding:96px 0}section.alt{background:var(--bg2)}
+h2{font-size:clamp(30px,4.5vw,46px);line-height:1.1;margin:0 0 12px;letter-spacing:-.5px}
+.lead{color:var(--mu);max-width:62ch;margin:0 0 44px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:18px}
+.card{background:var(--bg2);border:1px solid var(--line);border-left:4px solid var(--o);border-radius:6px;padding:22px;transition:transform .2s,border-color .2s,background .2s}
+.alt .card{background:var(--bg)}
+.card:hover{transform:translateY(-4px);border-color:var(--o)}
+.card h3{margin:0 0 6px;font-size:18px}.card p{margin:0;color:var(--mu);font-size:15px}
+.dl{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:20px}
+.dl .card{border-left-width:1px;border-top:4px solid var(--o)}
+dl.meta{margin:14px 0 20px;display:grid;grid-template-columns:auto 1fr;gap:6px 16px;font-size:15px}
+dl.meta dt{color:var(--mu)}dl.meta dd{margin:0;font-weight:600}
+.shots{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:18px}
+.shot{aspect-ratio:16/9;border:2px dashed var(--line);border-radius:6px;display:grid;place-items:center;text-align:center;color:var(--mu);padding:16px;font-size:15px}
+.tl{list-style:none;margin:0;padding:0 0 0 26px;border-left:2px solid var(--line)}
+.tl li{position:relative;margin-bottom:30px}
+.tl li::before{content:"";position:absolute;left:-35px;top:6px;width:14px;height:14px;border-radius:50%;background:var(--o);box-shadow:0 0 0 4px var(--bg)}
+.tl h3{margin:0}.tl time{color:var(--mu);font-size:14px}.tl p{margin:6px 0 0;color:var(--mu)}
+details{background:var(--bg);border:1px solid var(--line);border-radius:6px;margin-bottom:12px}
+summary{cursor:pointer;padding:18px 22px;font-weight:700;list-style:none;display:flex;justify-content:space-between;gap:12px}
+summary::after{content:"+";color:var(--o);font-size:22px;line-height:1}details[open] summary::after{content:"–"}
+details div{padding:0 22px 20px;color:var(--mu)}
+.note{color:var(--o2);font-size:14px}
+footer{border-top:1px solid var(--line);padding:34px 0;color:var(--mu);font-size:14px}
+footer .wrap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px}
+.reveal{opacity:0;transform:translateY(18px);transition:opacity .6s,transform .6s}.reveal.in{opacity:1;transform:none}
+@media(max-width:760px){.menu{display:block}nav ul{display:none;position:absolute;top:64px;left:0;right:0;flex-direction:column;gap:0;background:var(--bg);border-bottom:1px solid var(--line)}nav ul.open{display:flex}nav ul a{display:block;padding:16px 20px}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important;scroll-behavior:auto!important}.reveal{opacity:1;transform:none}}
+</style>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header><div class="wrap"><nav aria-label="Main">
+<a class="logo" href="#top"><img src="favicon.svg" alt="" width="32" height="32">Yplex<span>Client</span></a>
+<button class="menu" aria-expanded="false" aria-controls="links">Menu</button>
+<ul id="links"><li><a href="#features">Features</a></li><li><a href="#downloads">Downloads</a></li><li><a href="#screenshots">Screenshots</a></li><li><a href="#changelog">Changelog</a></li><li><a href="#faq">FAQ</a></li></ul>
+</nav></div></header>
+<main id="main">
+<section class="hero" id="top"><div class="blocks" aria-hidden="true"></div>
+<div class="wrap"><h1>Minecraft, Reimagined.</h1>
+<p>YplexClient adds a clean, customizable HUD and performance tools to Minecraft, so you can see what matters and hide what doesn't.</p>
+<div class="row"><a class="btn" href="#downloads">Download</a><a class="btn ghost" href="#features">See features</a></div></div></section>
 
+<section class="block" id="features"><div class="wrap">
+<h2>Built around your HUD</h2><p class="lead">Seventeen customizable HUD elements, plus the tools to monitor and tune your game.</p>
+<div class="grid" id="fgrid"></div></div></section>
+
+<section class="block alt" id="downloads"><div class="wrap">
+<h2>Download YplexClient</h2><p class="lead">YplexClient supports Minecraft 26.2 and 26.3. The download link will appear here when the first release is published.</p>
+<div class="dl">
+<div class="card"><h3>YplexClient</h3><dl class="meta"><dt>Minecraft</dt><dd>26.2 and 26.3</dd><dt>Loader</dt><dd>To be announced</dd><dt>Status</dt><dd>Release pending</dd></dl><a class="btn" href="#downloads" aria-disabled="true" role="link" data-pending>Link coming soon</a></div>
+</div></div></section>
+
+<section class="block" id="screenshots"><div class="wrap">
+<h2>Screenshots</h2><p class="lead">Real in-game screenshots of YplexClient will be shown here.</p>
+<div class="shots"><div class="shot">Screenshot slot 1<br>Add a real screenshot</div><div class="shot">Screenshot slot 2<br>Add a real screenshot</div><div class="shot">Screenshot slot 3<br>Add a real screenshot</div></div></div></section>
+
+<section class="block alt" id="changelog"><div class="wrap">
+<h2>Changelog</h2><p class="lead">Every release will be listed here, newest first.</p>
+<ol class="tl"><li><h3>Next release</h3><time>Date to be added</time><p>Edit this entry in index.html when you publish your first version. Describe what changed in plain language.</p></li></ol></div></section>
+
+<section class="block" id="faq"><div class="wrap">
+<h2>Frequently asked questions</h2><p class="lead">Quick answers to common questions.</p>
+<details><summary>Which Minecraft versions are supported?</summary><div>YplexClient targets Minecraft 26.2 and 26.3.</div></details>
+<details><summary>How do I install it?</summary><div>Download the file for your Minecraft version from the Downloads section, then follow the install steps shipped with that release. Exact steps will be added here once the release and its loader are confirmed.</div></details>
+<details><summary>Will it hurt my FPS?</summary><div>The client includes FPS, ping and memory monitoring and performance profiles so you can choose the balance that suits your computer.</div></details>
+<details><summary>The game won't start. What should I do?</summary><div>Check that your Minecraft version matches the file you downloaded, and that no other client or mod conflicts with it. Then try removing other mods and launching again.</div></details>
+</div></section>
+</main>
+<footer><div class="wrap"><span>&copy; <span id="yr">2026</span> YplexClient</span><span>YplexClient is not affiliated with Mojang Studios or Microsoft.</span></div></footer>
+<script>
+const F=[["17 HUD elements","Move, resize and toggle each element."],["FPS and performance","Live frame rate monitoring."],["Ping monitor","See your latency to the server."],["Keystrokes","Show your key presses on screen."],["CPS counter","Track clicks per second."],["Armor HUD","Armor and durability at a glance."],["Potion HUD","Active effects and timers."],["Coordinates and direction","Position and facing on screen."],["Crosshair customization","Make the crosshair your own."],["Memory monitor","Watch memory usage in real time."],["Custom client interface","A clean menu built for YplexClient."],["Performance profiles","Switch settings to match your hardware."]];
+document.getElementById("fgrid").innerHTML=F.map(f=>`<div class="card reveal"><h3>${f[0]}</h3><p>${f[1]}</p></div>`).join("");
+const b=document.querySelector(".blocks");for(let i=0;i<14;i++){const e=document.createElement("i");e.style.height=(40+Math.abs(Math.sin(i*1.7))*60)+"%";e.style.animationDelay=(i*.05)+"s";b.appendChild(e)}
+document.getElementById("yr").textContent=new Date().getFullYear();
+const m=document.querySelector(".menu"),u=document.getElementById("links");
+m.onclick=()=>{const o=u.classList.toggle("open");m.setAttribute("aria-expanded",o)};
+u.addEventListener("click",()=>{u.classList.remove("open");m.setAttribute("aria-expanded","false")});
+document.querySelectorAll("[data-pending]").forEach(a=>a.addEventListener("click",e=>e.preventDefault()));
+const io=new IntersectionObserver(es=>es.forEach(x=>{if(x.isIntersecting){x.target.classList.add("in");io.unobserve(x.target)}}),{threshold:.1});
+document.querySelectorAll(".reveal").forEach(e=>io.observe(e));
+</script>
+</body>
+</html>
